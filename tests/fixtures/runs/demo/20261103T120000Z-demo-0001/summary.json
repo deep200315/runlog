@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261103T120000Z-demo-0001",
+  "experiment": "demo",
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 0,
+    "confidence": 0.95
+  },
+  "arms": [
+    {
+      "arm": "closed_book",
+      "n_items": 6,
+      "metrics": {
+        "exact_match": {
+          "mean": 0.5,
+          "ci_low": 0.16666666666666666,
+          "ci_high": 0.8333333333333334,
+          "n": 6
+        },
+        "judge_score": {
+          "mean": 0.5,
+          "ci_low": 0.16666666666666666,
+          "ci_high": 0.8333333333333334,
+          "n": 6
+        }
+      },
+      "n_calls": 12,
+      "n_real_calls": 0,
+      "tokens": {
+        "input": 2070,
+        "cached_input": 384,
+        "output": 135,
+        "reasoning": 24
+      },
+      "latency_ms": {
+        "p50": 195.0,
+        "p95": 395.75,
+        "p99": 411.15000000000003
+      },
+      "cost_usd": 0.0001395,
+      "cost_per_item_usd": 0.00002325,
+      "n_unpriced_calls": 6,
+      "n_errors": 0
+    },
+    {
+      "arm": "rag",
+      "n_items": 6,
+      "metrics": {
+        "exact_match": {
+          "mean": 0.8333333333333334,
+          "ci_low": 0.5,
+          "ci_high": 1.0,
+          "n": 6
+        },
+        "judge_score": {
+          "mean": 0.8333333333333334,
+          "ci_low": 0.5,
+          "ci_high": 1.0,
+          "n": 6
+        }
+      },
+      "n_calls": 12,
+      "n_real_calls": 0,
+      "tokens": {
+        "input": 2070,
+        "cached_input": 384,
+        "output": 135,
+        "reasoning": 24
+      },
+      "latency_ms": {
+        "p50": 195.0,
+        "p95": 395.75,
+        "p99": 411.15000000000003
+      },
+      "cost_usd": 0.0001395,
+      "cost_per_item_usd": 0.00002325,
+      "n_unpriced_calls": 6,
+      "n_errors": 0
+    }
+  ],
+  "deltas": [
+    {
+      "metric": "exact_match",
+      "arm": "rag",
+      "baseline": "closed_book",
+      "delta": 0.3333333333333333,
+      "ci_low": 0.0,
+      "ci_high": 0.6666666666666666,
+      "paired": true,
+      "n": 6
+    },
+    {
+      "metric": "judge_score",
+      "arm": "rag",
+      "baseline": "closed_book",
+      "delta": 0.3333333333333333,
+      "ci_low": 0.0,
+      "ci_high": 0.6666666666666666,
+      "paired": true,
+      "n": 6
+    }
+  ]
+}

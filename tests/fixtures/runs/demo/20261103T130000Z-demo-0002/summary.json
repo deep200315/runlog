@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261103T130000Z-demo-0002",
+  "experiment": "demo",
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 0,
+    "confidence": 0.95
+  },
+  "arms": [
+    {
+      "arm": "rag",
+      "n_items": 3,
+      "metrics": {
+        "exact_match": {
+          "mean": 0.6666666666666666,
+          "ci_low": 0.0,
+          "ci_high": 1.0,
+          "n": 3
+        },
+        "judge_score": {
+          "mean": 0.6666666666666666,
+          "ci_low": 0.0,
+          "ci_high": 1.0,
+          "n": 3
+        }
+      },
+      "n_calls": 6,
+      "n_real_calls": 0,
+      "tokens": {
+        "input": 850,
+        "cached_input": 128,
+        "output": 53,
+        "reasoning": 12
+      },
+      "latency_ms": {
+        "p50": 195.0,
+        "p95": 301.25,
+        "p99": 308.25
+      },
+      "cost_usd": 0.0000381,
+      "cost_per_item_usd": 0.000012699999999999999,
+      "n_unpriced_calls": 3,
+      "n_errors": 2
+    }
+  ],
+  "deltas": []
+}

@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "1.0",
+  "$defs": {
+    "ArmDelta": {
+      "additionalProperties": false,
+      "description": "arm minus baseline for one metric; paired over shared item ids when both arms have them.",
+      "properties": {
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "arm": {
+          "title": "Arm",
+          "type": "string"
+        },
+        "baseline": {
+          "title": "Baseline",
+          "type": "string"
+        },
+        "delta": {
+          "title": "Delta",
+          "type": "number"
+        },
+        "ci_low": {
+          "title": "Ci Low",
+          "type": "number"
+        },
+        "ci_high": {
+          "title": "Ci High",
+          "type": "number"
+        },
+        "paired": {
+          "title": "Paired",
+          "type": "boolean"
+        },
+        "n": {
+          "exclusiveMinimum": 0,
+          "title": "N",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "metric",
+        "arm",
+        "baseline",
+        "delta",
+        "ci_low",
+        "ci_high",
+        "paired",
+        "n"
+      ],
+      "title": "ArmDelta",
+      "type": "object"
+    },
+    "ArmSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "arm": {
+          "title": "Arm",
+          "type": "string"
+        },
+        "n_items": {
+          "minimum": 0,
+          "title": "N Items",
+          "type": "integer"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MeanCI"
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "n_calls": {
+          "minimum": 0,
+          "title": "N Calls",
+          "type": "integer"
+        },
+        "n_real_calls": {
+          "minimum": 0,
+          "title": "N Real Calls",
+          "type": "integer"
+        },
+        "tokens": {
+          "$ref": "#/$defs/Tokens"
+        },
+        "latency_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Percentiles"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cost_usd": {
+          "minimum": 0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "cost_per_item_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cost Per Item Usd"
+        },
+        "n_unpriced_calls": {
+          "minimum": 0,
+          "title": "N Unpriced Calls",
+          "type": "integer"
+        },
+        "n_errors": {
+          "minimum": 0,
+          "title": "N Errors",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "arm",
+        "n_items",
+        "metrics",
+        "n_calls",
+        "n_real_calls",
+        "tokens",
+        "latency_ms",
+        "cost_usd",
+        "cost_per_item_usd",
+        "n_unpriced_calls",
+        "n_errors"
+      ],
+      "title": "ArmSummary",
+      "type": "object"
+    },
+    "Bootstrap": {
+      "additionalProperties": false,
+      "properties": {
+        "resamples": {
+          "exclusiveMinimum": 0,
+          "title": "Resamples",
+          "type": "integer"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "confidence": {
+          "default": 0.95,
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "resamples",
+        "seed"
+      ],
+      "title": "Bootstrap",
+      "type": "object"
+    },
+    "MeanCI": {
+      "additionalProperties": false,
+      "description": "Mean of one metric over the arm's items, with a percentile-bootstrap CI.",
+      "properties": {
+        "mean": {
+          "title": "Mean",
+          "type": "number"
+        },
+        "ci_low": {
+          "title": "Ci Low",
+          "type": "number"
+        },
+        "ci_high": {
+          "title": "Ci High",
+          "type": "number"
+        },
+        "n": {
+          "exclusiveMinimum": 0,
+          "title": "N",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mean",
+        "ci_low",
+        "ci_high",
+        "n"
+      ],
+      "title": "MeanCI",
+      "type": "object"
+    },
+    "Percentiles": {
+      "additionalProperties": false,
+      "properties": {
+        "p50": {
+          "minimum": 0,
+          "title": "P50",
+          "type": "number"
+        },
+        "p95": {
+          "minimum": 0,
+          "title": "P95",
+          "type": "number"
+        },
+        "p99": {
+          "minimum": 0,
+          "title": "P99",
+          "type": "number"
+        }
+      },
+      "required": [
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "title": "Percentiles",
+      "type": "object"
+    },
+    "Tokens": {
+      "additionalProperties": false,
+      "description": "Token counts as the provider reports them. cached_input is part of input; reasoning is\npart of output (OpenAI-compatible usage counts them that way).",
+      "properties": {
+        "input": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Input",
+          "type": "integer"
+        },
+        "cached_input": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cached Input",
+          "type": "integer"
+        },
+        "output": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output",
+          "type": "integer"
+        },
+        "reasoning": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Reasoning",
+          "type": "integer"
+        }
+      },
+      "title": "Tokens",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "experiment": {
+      "title": "Experiment",
+      "type": "string"
+    },
+    "bootstrap": {
+      "$ref": "#/$defs/Bootstrap"
+    },
+    "arms": {
+      "items": {
+        "$ref": "#/$defs/ArmSummary"
+      },
+      "title": "Arms",
+      "type": "array"
+    },
+    "deltas": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ArmDelta"
+      },
+      "title": "Deltas",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "experiment",
+    "bootstrap",
+    "arms"
+  ],
+  "title": "Summary",
+  "type": "object"
+}

@@ -15,6 +15,31 @@ class Settings(BaseSettings):
     env_azure_path: Path = Path("../.env.azure")
     bootstrap_resamples: Annotated[int, Field(gt=0)] = 2000
     bootstrap_seed: int = 0
+    # URL hosts kept as they are (exact match): public pages cited as sources. Every other host,
+    # such as an Azure resource endpoint, is redacted.
+    public_hosts: frozenset[str] = frozenset(
+        {
+            "arxiv.org",
+            "azure.microsoft.com",
+            "cloud.vast.ai",
+            "developer.nvidia.com",
+            "docs.nvidia.com",
+            "docs.vast.ai",
+            "github.com",
+            "gnani.ai",
+            "hub.docker.com",
+            "huggingface.co",
+            "lambda.ai",
+            "learn.microsoft.com",
+            "nvcr.io",
+            "openai.com",
+            "platform.openai.com",
+            "pypi.org",
+            "raw.githubusercontent.com",
+            "runpod.io",
+            "vast.ai",
+        }
+    )
 
 
 @lru_cache

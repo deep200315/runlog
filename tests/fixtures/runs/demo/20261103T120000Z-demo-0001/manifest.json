@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261103T120000Z-demo-0001",
+  "project": "runlog",
+  "experiment": "demo",
+  "command": [
+    "uv",
+    "run",
+    "python",
+    "tests/fixtures/make_runs.py"
+  ],
+  "started_at": "2026-11-03T12:00:00Z",
+  "ended_at": "2026-11-03T12:00:05.730000Z",
+  "status": "succeeded",
+  "git": {
+    "commit": null,
+    "dirty": null
+  },
+  "config": {
+    "arms": [
+      "closed_book",
+      "rag"
+    ],
+    "top_k": 3,
+    "temperature": 0.0,
+    "endpoint": "https://[host]/openai/v1"
+  },
+  "config_sha256": "bf9379b04afc00ea2dc93fc03d2fc6b43dda42622f3c5cb930f3032f11d9de49",
+  "seed": 0,
+  "dataset": {
+    "name": "demo-arithmetic",
+    "version": "1",
+    "sha256": "3515d8c01af50ffb098a37f515fd14a2849daf927ad2ee54c09577f4b73aa0c3",
+    "item_count": 6
+  },
+  "models": {
+    "answerer": {
+      "provider": "fake",
+      "deployment": "fake-small",
+      "model": null
+    },
+    "judge": {
+      "provider": "fake",
+      "deployment": "fake-judge",
+      "model": null
+    }
+  },
+  "prices": {
+    "source": "fixture: made-up prices for the example runs",
+    "date": "2026-11-03",
+    "prices": {
+      "fake-small": {
+        "input_per_mtok": 0.15,
+        "output_per_mtok": 0.6,
+        "cached_input_per_mtok": 0.075
+      }
+    }
+  },
+  "budget": {
+    "hard_limit": 0,
+    "ledger_path": null,
+    "ledger_before": 0,
+    "ledger_after": 0,
+    "note": "fake calls only: none is ledgered"
+  },
+  "environment": {
+    "os": "fixture",
+    "python": "3.12",
+    "cpu": null,
+    "gpus": [],
+    "image": null,
+    "image_digest": null,
+    "dph": null,
+    "instance_id": null
+  },
+  "log_payloads": false,
+  "error": null,
+  "backfilled": false,
+  "nulls": [
+    {
+      "field": "git",
+      "reason": "fixture: written by a script, not tied to a commit"
+    },
+    {
+      "field": "environment.cpu",
+      "reason": "fixture: environment fixed so the files reproduce"
+    }
+  ]
+}

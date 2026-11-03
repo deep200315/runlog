@@ -1,0 +1,6 @@
+{"schema_version":"1.0","ts":"2026-11-03T13:00:00Z","level":"info","event":"run_started","run_id":"20261103T130000Z-demo-0002","item_id":null,"call_id":null,"fields":{}}
+{"schema_version":"1.0","ts":"2026-11-03T13:00:00.390000Z","level":"info","event":"item_done","run_id":"20261103T130000Z-demo-0002","item_id":"q1","call_id":null,"fields":{"score":1.0}}
+{"schema_version":"1.0","ts":"2026-11-03T13:00:00.815000Z","level":"info","event":"item_done","run_id":"20261103T130000Z-demo-0002","item_id":"q2","call_id":null,"fields":{"score":1.0}}
+{"schema_version":"1.0","ts":"2026-11-03T13:00:01.125000Z","level":"warning","event":"answer_failed","run_id":"20261103T130000Z-demo-0002","item_id":"q3","call_id":"c000005","fields":{}}
+{"schema_version":"1.0","ts":"2026-11-03T13:00:01.275000Z","level":"info","event":"item_done","run_id":"20261103T130000Z-demo-0002","item_id":"q3","call_id":null,"fields":{"score":0.0}}
+{"schema_version":"1.0","ts":"2026-11-03T13:00:01.275000Z","level":"error","event":"run_ended","run_id":"20261103T130000Z-demo-0002","item_id":null,"call_id":null,"fields":{"status":"failed","error_type":"RuntimeError"}}

@@ -1,11 +1,11 @@
 """Pieces every runlog record shares."""
 
 from enum import StrEnum
-from typing import Annotated, Literal, Self
+from typing import Annotated, Final, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION: Final = "1.0"
 SchemaVersion = Literal["1.0"]
 
 NonNegInt = Annotated[int, Field(ge=0)]
