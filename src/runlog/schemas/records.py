@@ -16,6 +16,7 @@ class CallRecord(Frozen):
     schema_version: SchemaVersion
     call_id: str
     item_id: str | None = None
+    arm: str | None = None  # the arm (system, config) this call served; item ids repeat across arms
     role: str  # e.g. "answerer", "judge", "engine"
     provider: str
     deployment: str
